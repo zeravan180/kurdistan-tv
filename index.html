@@ -335,6 +335,12 @@ const KURDISH_LISTS = [
   IPTV + "languages/kur.m3u", IPTV + "languages/ckb.m3u", IPTV + "languages/kmr.m3u",
   "https://redin14.github.io/kurdish-tv-playlist/playlist.m3u"
 ];
+// لیستێن تێکەل: ب تنێ کەنالێن کوردی ژێ دهێنە وەرگرتن
+const MIXED_LISTS = [
+  IPTV + "countries/iq.m3u",
+  "https://raw.githubusercontent.com/Free-TV/IPTV/master/playlist.m3u8"
+];
+const KURD_RX = /kurd|کورد|rudaw|ڕووداو|k24|kurdsat|nrt|zagros|waar|speda|payam|duhok|dohuk|zakho|zaxo|gali ?kurdistan|halabja|sulaim|slemani|hawler|erbil|kirkuk|badinan|ronahi|sterk|komala|newroz|nawroz|jin ?tv|gelî|geli|kurdmax|afarin|vin ?tv|zarok|amed|cira|med ?nuce|stêrk|tishk|aryen|ava ?(media|family)|qellat|channel ?8|utv|knn|ktv|kanal ?4|bang ?tv|5 ?tv|xendan|net ?tv|ahang|nalia|hevi|kurdistan|کوردستان|زاگرۆس|ڕووداو|دهۆک|زاخۆ/i;
 // کەنالێن ب تنێ ل سایتا خۆ یا فەرمی پەخش دکەن: ل سایتا وان ڤەدبن
 const OFFICIAL_WEB = [
   // پەخشا ڕاستەوخۆ یا فەرمی یا KurdMax ل سەر YouTube (کەنالێ Kurdmax Media Network)
@@ -421,10 +427,10 @@ function parseM3U(text, sec){
   }
   return out;
 }
-async function load(urls, sec){
+async function load(urls, sec, filter){
   const res = await Promise.allSettled(urls.map(u => fetch(u).then(r => { if (!r.ok) throw 0; return r.text() })));
   const seen = new Set(channels.map(c => c.url));
-  res.forEach(r => { if (r.status === "fulfilled") parseM3U(r.value, sec).forEach(c => { if (!seen.has(c.url)){ seen.add(c.url); channels.push(c) } }) });
+  res.forEach(r => { if (r.status === "fulfilled") parseM3U(r.value, sec).forEach(c => { if ((!filter || filter(c)) && !seen.has(c.url)){ seen.add(c.url); channels.push(c) } }) });
   sortChannels();
 }
 function sortChannels(){
@@ -1210,6 +1216,7 @@ async function startApp(){
   loaded.add("kurdish");
   OFFICIAL_WEB.forEach(c => channels.push({ ...c, pinned: true }));
   await Promise.all([load(KURDISH_LISTS, "kurdish"), loadAdminData()]);
+  await load(MIXED_LISTS, "kurdish", c => KURD_RX.test(c.name + " " + c.group));
   await switchSection(kidsMode ? "kids" : "kurdish");
   if (store.get("tvui", isTV)) enterTV();
   if (isTV) setTimeout(() => document.querySelector(".ch,#hero")?.focus(), 150);
