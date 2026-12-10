@@ -9,6 +9,7 @@
 <meta name="theme-color" content="#0f1115">
 <meta name="apple-mobile-web-app-title" content="AGKurdtv">
 <title>AGKurdtv</title>
+<link rel="manifest" href="manifest.json">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@400;600;800&display=swap" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/hls.js/1.5.13/hls.min.js"></script>
@@ -1266,6 +1267,8 @@ $("gateBtn").onclick = async () => {
 $("codeIn").addEventListener("keydown", e => { if (e.keyCode === 13) $("gateBtn").click(); });
 $("freeBtn").onclick = startFree;
 renderNav();
+// PWA: بۆ دانانا وەک ئەپ (APK) و Add to Home Screen
+if ("serviceWorker" in navigator && location.protocol === "https:") { try { navigator.serviceWorker.register("sw.js").catch(() => {}); } catch(e){} }
 verify();
 setInterval(verify, 30 * 60 * 1000);
 setInterval(() => { if (freeMode) return; const exp = store.get("exp"); if (exp && Date.now() > exp) lockApp("⌛ دەمێ ڤی کۆدی ب دوماهی هاتیە. کۆدەکێ نوو بکڕە"); }, 60 * 1000);
