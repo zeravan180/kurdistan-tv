@@ -341,6 +341,9 @@ const MIXED_LISTS = [
   IPTV + "countries/iq.m3u",
   "https://raw.githubusercontent.com/Free-TV/IPTV/master/playlist.m3u8"
 ];
+// کەنالێن کوردی یێن دەرڤەی وەلاتی (تورکیا، ئێران، سووریا، ئەورووپا): ب فلتەرەکێ توندتر
+const DIASPORA_LISTS = ["tr","ir","sy","se","de","nl","gb","fr","be","no","dk","at","ch"].map(c => IPTV + "countries/" + c + ".m3u");
+const KURD_STRICT_RX = /kurd|kürt|کورد|كرد|kordestan|kurdistan|کوردستان|zarok|ronahi|stêrk|sterk|mahabad|مهاباد|sanandaj|سنندج|med ?nuce|newroz|zagros|rudaw|jin ?tv|çira ?tv|cira ?tv|komala/i;
 const KURD_RX = /kurd|کورد|rudaw|ڕووداو|k24|kurdsat|nrt|zagros|waar|speda|payam|duhok|dohuk|zakho|zaxo|gali ?kurdistan|halabja|sulaim|slemani|hawler|erbil|kirkuk|badinan|ronahi|sterk|komala|newroz|nawroz|jin ?tv|gelî|geli|kurdmax|afarin|vin ?tv|zarok|amed|cira|med ?nuce|stêrk|tishk|aryen|ava ?(media|family)|qellat|channel ?8|utv|knn|ktv|kanal ?4|bang ?tv|5 ?tv|xendan|net ?tv|ahang|nalia|hevi|kurdistan|کوردستان|زاگرۆس|ڕووداو|دهۆک|زاخۆ/i;
 // کەنالێن ب تنێ ل سایتا خۆ یا فەرمی پەخش دکەن: ل سایتا وان ڤەدبن
 const OFFICIAL_WEB = [
@@ -1217,7 +1220,10 @@ async function startApp(){
   loaded.add("kurdish");
   OFFICIAL_WEB.forEach(c => channels.push({ ...c, pinned: true }));
   await Promise.all([load(KURDISH_LISTS, "kurdish"), loadAdminData()]);
-  await load(MIXED_LISTS, "kurdish", c => KURD_RX.test(c.name + " " + c.group));
+  await Promise.all([
+    load(MIXED_LISTS, "kurdish", c => KURD_RX.test(c.name + " " + c.group)),
+    load(DIASPORA_LISTS, "kurdish", c => KURD_STRICT_RX.test(c.name))
+  ]);
   await switchSection(kidsMode ? "kids" : "kurdish");
   if (store.get("tvui", isTV)) enterTV();
   if (isTV) setTimeout(() => document.querySelector(".ch,#hero")?.focus(), 150);
