@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="ku" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AGKurdtv | داونلۆدکرنا ئەپێ</title>
+<meta name="description" content="AGKurdtv — هەمی تیڤیێن کوردی ل سەر مۆبایل و تیڤیێ. ئەپێ دابەزینە.">
+<meta name="theme-color" content="#0b0d12">
+<meta property="og:title" content="AGKurdtv — تیڤیێن کوردی ل سەر مۆبایل و تیڤیێ">
+<meta property="og:description" content="کەنالێن کوردی، وەرزش، فلم و بەشێ زارۆکان. ئەپێ دابەزینە.">
+<meta property="og:image" content="icon-512.png">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<style>
+:root{--bg:#0b0d12;--card:#151922;--line:#232a36;--txt:#f2f4f8;--mut:#9aa3b2;--gold:#F5B400;--green:#2FA84F;--red:#E53935}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--txt);font-family:"Noto Naskh Arabic","Noto Sans Arabic",Tahoma,system-ui,sans-serif;line-height:1.7;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+
+/* top bar */
+header{position:sticky;top:0;z-index:10;background:rgba(11,13,18,.82);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;direction:ltr}
+.brand img{width:36px;height:36px;border-radius:9px}
+.brand b{color:var(--gold)}
+.top-btn{background:var(--gold);color:#111;font-weight:800;padding:8px 16px;border-radius:999px;font-size:14px}
+
+/* hero */
+.hero{position:relative;overflow:hidden;padding:56px 0 64px;text-align:center}
+.hero:before{content:"";position:absolute;inset:-40% -20% auto;height:120%;background:
+ radial-gradient(closest-side,rgba(245,180,0,.18),transparent 70%) 20% 40%/60% 60% no-repeat,
+ radial-gradient(closest-side,rgba(47,168,79,.16),transparent 70%) 80% 30%/55% 55% no-repeat,
+ radial-gradient(closest-side,rgba(229,57,53,.12),transparent 70%) 50% 90%/60% 50% no-repeat;pointer-events:none}
+.logo{position:relative;width:132px;height:132px;margin:0 auto 18px;border-radius:30px;overflow:hidden;box-shadow:0 18px 50px rgba(0,0,0,.6),0 0 0 1px rgba(255,255,255,.06)}
+.logo img{width:100%;height:100%;display:block}
+.logo:after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.35) 48%,transparent 60%);transform:translateX(-120%);animation:shine 3.6s ease-in-out infinite}
+@keyframes shine{0%,55%{transform:translateX(-120%)}85%,100%{transform:translateX(120%)}}
+.wm{direction:ltr;font-size:clamp(38px,9vw,64px);font-weight:900;letter-spacing:1px;line-height:1.1;display:inline-flex}
+.wm i{font-style:normal;display:inline-block;animation:wave 2.4s ease-in-out infinite;animation-delay:calc(var(--i)*.09s)}
+.wm .w{color:#fff}.wm .k{color:var(--gold)}.wm .t{color:var(--green)}
+@keyframes wave{0%,60%,100%{transform:translateY(0)}30%{transform:translateY(-8px)}}
+.flagbar{width:120px;height:5px;margin:14px auto 18px;border-radius:9px;background:linear-gradient(90deg,var(--red) 33%,#fff 33% 66%,var(--green) 66%)}
+.hero p.lead{font-size:clamp(17px,4vw,21px);color:#d6dbe4;max-width:620px;margin:0 auto}
+.cta{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:28px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:56px;padding:0 26px;border-radius:16px;font-weight:800;font-size:18px;transition:transform .15s,box-shadow .15s}
+.btn:active{transform:scale(.97)}
+.btn-main{background:linear-gradient(180deg,#ffc928,var(--gold));color:#111;box-shadow:0 10px 30px rgba(245,180,0,.35)}
+.btn-ghost{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14)}
+.btn svg{width:22px;height:22px;flex:none}
+.note{margin-top:12px;color:var(--mut);font-size:13px}
+.price-tag{display:inline-block;margin-top:22px;padding:6px 16px;border-radius:999px;background:rgba(47,168,79,.15);color:#7fe39a;border:1px solid rgba(47,168,79,.35);font-weight:800}
+
+/* sections */
+section{padding:46px 0}
+h2{font-size:clamp(24px,5vw,32px);font-weight:900;text-align:center;margin-bottom:8px}
+.sub{text-align:center;color:var(--mut);margin-bottom:28px}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px}
+.card .ic{font-size:30px;line-height:1;margin-bottom:10px}
+.card h3{font-size:19px;margin-bottom:4px}
+.card p{color:var(--mut);font-size:15px}
+
+/* plans */
+.plans{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));max-width:760px;margin:0 auto}
+.plan{position:relative;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:24px}
+.plan.pro{border-color:rgba(245,180,0,.55);box-shadow:0 0 0 1px rgba(245,180,0,.25),0 18px 40px rgba(245,180,0,.08)}
+.plan .badge{position:absolute;top:-12px;left:20px;background:var(--gold);color:#111;font-weight:900;font-size:12px;padding:3px 12px;border-radius:999px}
+.plan h3{font-size:22px;margin-bottom:6px}
+.plan ul{list-style:none;margin:12px 0 18px}
+.plan li{padding:6px 0;border-bottom:1px dashed var(--line);color:#d6dbe4}
+.plan li:last-child{border:0}
+.plan li:before{content:"✓";color:var(--green);font-weight:900;margin-left:8px}
+.plan li.no{color:#667}
+.plan li.no:before{content:"✕";color:#667}
+.durations{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:18px}
+.durations span{background:rgba(255,255,255,.06);border:1px solid var(--line);padding:6px 14px;border-radius:999px;font-weight:700}
+
+/* steps */
+.tabs{display:flex;gap:8px;justify-content:center;margin-bottom:18px}
+.tab{background:rgba(255,255,255,.06);border:1px solid var(--line);color:var(--txt);padding:10px 18px;border-radius:999px;font-weight:800;font-size:15px;cursor:pointer;font-family:inherit}
+.tab.on{background:var(--gold);color:#111;border-color:var(--gold)}
+.steps{max-width:640px;margin:0 auto;display:none}
+.steps.on{display:block}
+.step{display:flex;gap:14px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:10px}
+.step .n{flex:none;width:34px;height:34px;border-radius:50%;background:var(--gold);color:#111;font-weight:900;display:grid;place-items:center}
+.step b{display:block}
+.step span{color:var(--mut);font-size:15px}
+code{direction:ltr;display:inline-block;background:#0e1118;border:1px solid var(--line);padding:2px 8px;border-radius:8px;color:#ffd666;font-size:14px;word-break:break-all;unicode-bidi:isolate}
+.copy{margin-top:8px;background:transparent;border:1px solid var(--line);color:var(--txt);padding:6px 12px;border-radius:10px;font-family:inherit;font-size:13px;cursor:pointer}
+
+/* contact */
+.contact{text-align:center;background:linear-gradient(135deg,rgba(245,180,0,.12),rgba(47,168,79,.12));border:1px solid var(--line);border-radius:24px;padding:34px 20px}
+.phone{direction:ltr;font-size:clamp(28px,7vw,40px);font-weight:900;letter-spacing:1px;margin:8px 0 18px;display:block}
+.btn-wa{background:#25D366;color:#06210f}
+.btn-call{background:#fff;color:#111}
+
+footer{padding:30px 0 40px;text-align:center;color:var(--mut);font-size:13px;border-top:1px solid var(--line);margin-top:30px}
+
+@media (prefers-reduced-motion:reduce){.wm i,.logo:after{animation:none}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a class="brand" href="#top"><img src="icon-192.png" alt=""> AG<b>Kurdtv</b></a>
+    <a class="top-btn" href="AGKurdtv.apk" download>📥 داونلۆد</a>
+  </div>
+</header>
+
+<main id="top">
+  <div class="hero">
+    <div class="wrap">
+      <div class="logo"><img src="icon-512.png" alt="AGKurdtv logo"></div>
+      <div class="wm" aria-label="AGKurdtv">
+        <i class="w" style="--i:0">A</i><i class="w" style="--i:1">G</i><i class="k" style="--i:2">K</i><i class="k" style="--i:3">u</i><i class="k" style="--i:4">r</i><i class="k" style="--i:5">d</i><i class="t" style="--i:6">t</i><i class="t" style="--i:7">v</i>
+      </div>
+      <div class="flagbar"></div>
+      <p class="lead">هەمی تیڤیێن کوردی ل جهەکی — ل سەر مۆبایل، تابلێت و تیڤیێ. کەنالێن کوردی، وەرزش، فلم و بەشەکێ تایبەت بۆ زارۆکان.</p>
+      <div class="cta">
+        <a class="btn btn-main" href="AGKurdtv.apk" download>
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.6 9.48l1.84-3.18a.37.37 0 0 0-.64-.37l-1.86 3.22a11.4 11.4 0 0 0-9.88 0L5.2 5.93a.37.37 0 0 0-.64.37L6.4 9.48A10.8 10.8 0 0 0 1 18h22a10.8 10.8 0 0 0-5.4-8.52zM7 15.25a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5zm10 0a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5z"/></svg>
+          داونلۆدکرنا ئەپێ (Android)
+        </a>
+        <a class="btn btn-ghost" href="./">▶ ڤەکرن ل سەر وێبسایتێ</a>
+      </div>
+      <div class="note">بۆ مۆبایلێن Android و جیهازێن تیڤیێ (Android TV Box) · بۆ iPhone ڕێکا وێبسایتێ ب کار بینە</div>
+      <div class="price-tag">💰 ئەرزانترین نرخ</div>
+    </div>
+  </div>
+
+  <section>
+    <div class="wrap">
+      <h2>چ تێدا هەیە؟</h2>
+      <p class="sub">هەمی د ئێک ئەپێ دا</p>
+      <div class="grid">
+        <div class="card"><div class="ic">📺</div><h3>کەنالێن کوردی</h3><p>کەنالێن کوردستانێ، ب کۆمێن 4K · HD · SD.</p></div>
+        <div class="card"><div class="ic">⚽</div><h3>وەرزش</h3><p>بەشەکێ تایبەت بۆ کەنالێن وەرزشی.</p></div>
+        <div class="card"><div class="ic">🎬</div><h3>فلم و زنجیرە</h3><p>کەنالێن فلم و زنجیرەیێن کوردی و بیانی.</p></div>
+        <div class="card"><div class="ic">🧸</div><h3>بەشێ زارۆکان</h3><p>کەنالێن زارۆکان و مۆدێ زارۆکان ب PIN.</p></div>
+        <div class="card"><div class="ic">🌍</div><h3>کەنالێن وەڵاتان</h3><p>عێراق، تورکیا، سووریا و گەلەک وەڵاتێن دیتر.</p></div>
+        <div class="card"><div class="ic">🎛️</div><h3>وەک ڕسیڤەری</h3><p>ل سەر تیڤیێ ب ڕیمۆتێ: لیستا کۆمان، OK، و ژمارا کەنالی.</p></div>
+        <div class="card"><div class="ic">⚡</div><h3>ئێکسەر شاشا تەمام</h3><p>کلیک ل کەنالی بکە، ئێکسەر شاشا تەمام ڤەدبیت. Picture‑in‑Picture ژی.</p></div>
+        <div class="card"><div class="ic">📶</div><h3>ئینتەرنێتا لاواز</h3><p>مۆدا سڤک بۆ جیهاز و ئینتەرنێتا لاواز.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2>بەشداربوون</h2>
+      <p class="sub">هەر کۆدەک بۆ ئێک جیهاز · بۆ نرخان پەیوەندیێ ب مە بکە</p>
+      <div class="plans">
+        <div class="plan">
+          <h3>Basic</h3>
+          <ul>
+            <li>کەنالێن کوردی</li>
+            <li>بەشێ زارۆکان</li>
+            <li class="no">وەرزش</li>
+            <li class="no">فلم و وەڵات</li>
+          </ul>
+          <a class="btn btn-ghost" style="width:100%" href="#contact">کۆدێ وەرگرە</a>
+        </div>
+        <div class="plan pro">
+          <span class="badge">⭐ PREMIUM</span>
+          <h3>Premium</h3>
+          <ul>
+            <li>کەنالێن کوردی</li>
+            <li>بەشێ زارۆکان</li>
+            <li>وەرزش</li>
+            <li>فلم و کەنالێن وەڵاتان</li>
+          </ul>
+          <a class="btn btn-main" style="width:100%" href="#contact">کۆدێ وەرگرە</a>
+        </div>
+      </div>
+      <div class="durations"><span>١ هەیڤ</span><span>٦ هەیڤ</span><span>١ ساڵ</span></div>
+    </div>
+  </section>
+
+  <section id="install">
+    <div class="wrap">
+      <h2>چاوا دانێم؟</h2>
+      <p class="sub">بەرنامەیێ ل سەر جیهازێ خۆ دانێ</p>
+      <div class="tabs">
+        <button class="tab on" data-t="phone">📱 مۆبایل</button>
+        <button class="tab" data-t="tv">📺 تیڤی</button>
+      </div>
+      <div class="steps on" id="s-phone">
+        <div class="step"><div class="n">١</div><div><b>داونلۆد بکە</b><span>ل سەر دوگمەیا «داونلۆدکرنا ئەپێ» کلیک بکە.</span></div></div>
+        <div class="step"><div class="n">٢</div><div><b>فایلێ ڤەکە</b><span>ل سەر <code>AGKurdtv.apk</code> کلیک بکە و «تثبيت» بکە.</span></div></div>
+        <div class="step"><div class="n">٣</div><div><b>ئەگەر نڤیسی «غير مسموح»</b><span>بچە الإعدادات ← «السماح من هذا المصدر» هەلکە. ئەگەر Play Protect پرسیار کر، «تثبيت على أي حال» هەلبژێرە.</span></div></div>
+        <div class="step"><div class="n">٤</div><div><b>کۆدێ دانێ</b><span>ئەپێ ڤەکە و کۆدێ چالاککرنێ بنڤیسە. 🎉</span></div></div>
+      </div>
+      <div class="steps" id="s-tv">
+        <div class="step"><div class="n">١</div><div><b>Downloader دانێ</b><span>ژ Play Store یێ تیڤیێ بەرنامەیێ <b style="display:inline">Downloader</b> دانێ.</span></div></div>
+        <div class="step"><div class="n">٢</div><div><b>ڤی لینکی بنڤیسە</b><span><code id="apkurl">https://zeravan180.github.io/kurdistan-tv/AGKurdtv.apk</code><br><button class="copy" id="cp">📋 کۆپی بکە</button></span></div></div>
+        <div class="step"><div class="n">٣</div><div><b>دانێ</b><span>«Install» بکە. ئەگەر پرسیار کر، ڕێپێدانا «Unknown sources» بدە.</span></div></div>
+        <div class="step"><div class="n">٤</div><div><b>ب ڕیمۆتێ</b><span>تیرێن ڕیمۆتێ و OK ب کار بینە، و ژمارا کەنالی بنڤیسە (بۆ نموونە ١ پاشی ٢ ← کەنالێ ١٢).</span></div></div>
+        <div class="step"><div class="n">⇄</div><div><b>ڕێکا دی</b><span>فایلا APK بکە د فلاشێ (USB) دا و ژ File Manager دانێ.</span></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="wrap">
+      <div class="contact">
+        <h2>پەیوەندیێ ب مە بکە</h2>
+        <p class="sub" style="margin-bottom:0">بۆ وەرگرتنا کۆدێ چالاککرنێ · ئەرزانترین نرخ</p>
+        <a class="phone" href="tel:07513578668">0751 357 8668</a>
+        <div class="cta" style="margin-top:0">
+          <a class="btn btn-wa" href="https://wa.me/9647513578668?text=%D8%B3%D9%84%D8%A7%D9%88%20%D9%85%D9%86%20%D9%83%D9%88%D8%AF%DB%8E%20AGKurdtv%20%D8%AF%DA%A4%DB%8E%D8%AA">💬 WhatsApp</a>
+          <a class="btn btn-call" href="tel:07513578668">📞 تەلەفۆن بکە</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">© <span id="y"></span> AGKurdtv · هەمی تیڤیێن کوردی ل جهەکی</div>
+</footer>
+
+<script>
+document.getElementById("y").textContent = new Date().getFullYear();
+document.querySelectorAll(".tab").forEach(b => b.onclick = () => {
+  document.querySelectorAll(".tab").forEach(x => x.classList.toggle("on", x === b));
+  document.querySelectorAll(".steps").forEach(s => s.classList.toggle("on", s.id === "s-" + b.dataset.t));
+});
+document.getElementById("cp").onclick = function () {
+  const t = document.getElementById("apkurl").textContent, btn = this;
+  const done = () => { btn.textContent = "✅ هاتە کۆپیکرن"; setTimeout(() => btn.textContent = "📋 کۆپی بکە", 1800); };
+  try { navigator.clipboard.writeText(t).then(done, done); } catch (e) { done(); }
+};
+</script>
+</body>
+</html>
